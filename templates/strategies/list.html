@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Strategies &middot; AlgoTrade{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Strategies</h1>
+  <a class="btn" href="{% url 'strategies:create' %}">+ New strategy</a>
+</div>
+<div class="panel">
+  {% if strategies %}
+  <table>
+    <tr><th>Name</th><th>Type</th><th>Market</th><th>Owner</th><th>Status</th><th></th></tr>
+    {% for s in strategies %}
+    <tr>
+      <td><a href="{% url 'strategies:detail' s.pk %}">{{ s.name }}</a></td>
+      <td>{{ s.get_strategy_type_display }}</td>
+      <td>{{ s.get_market_type_display }}</td>
+      <td>{{ s.owner.username }}{% if s.is_public %} <span class="badge badge-buy">public</span>{% endif %}</td>
+      <td>{% if s.is_active %}<span class="badge badge-filled">active</span>{% else %}<span class="badge badge-pending">paused</span>{% endif %}</td>
+      <td><a class="btn btn-ghost btn-sm" href="{% url 'strategies:detail' s.pk %}">View</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+    <div class="empty-state">You haven't created any strategies yet.</div>
+  {% endif %}
+</div>
+{% endblock %}

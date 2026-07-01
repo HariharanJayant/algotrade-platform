@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ profile_user.username }} &middot; AlgoTrade{% endblock %}
+{% block content %}
+<div class="panel">
+  <h2 style="margin-top:0;">{{ profile_user.display_name }}</h2>
+  <p style="color:var(--text-dim);">@{{ profile_user.username }} &middot; {{ profile_user.get_risk_tolerance_display }}</p>
+  {% if profile_user.bio %}<p>{{ profile_user.bio }}</p>{% endif %}
+  {% if is_own_profile %}
+    <a class="btn btn-ghost btn-sm" href="{% url 'accounts:edit_profile' %}">Edit profile</a>
+    <a class="btn btn-ghost btn-sm" href="{% url 'accounts:notification_settings' %}">Notification settings</a>
+  {% endif %}
+</div>
+{% endblock %}

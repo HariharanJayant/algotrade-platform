@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Broker connections{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Broker connections</h1>
+  <a class="btn" href="{% url 'trading:connect_broker' %}">+ Connect a broker</a>
+</div>
+<div class="panel">
+  {% if connections %}
+  <table>
+    <tr><th>Broker</th><th>Mode</th><th>Active</th><th></th></tr>
+    {% for c in connections %}
+    <tr>
+      <td>{{ c.get_broker_name_display }}{% if c.exchange_id %} ({{ c.exchange_id }}){% endif %}</td>
+      <td>{% if c.is_live %}<span class="badge badge-sell">LIVE</span>{% else %}<span class="badge badge-buy">paper</span>{% endif %}</td>
+      <td>{{ c.is_active|yesno:"yes,no" }}</td>
+      <td>
+        <form method="post" action="{% url 'trading:disconnect_broker' c.pk %}" style="display:inline;">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-ghost btn-sm">Disconnect</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+    <div class="empty-state">You're trading on the built-in paper broker by default. Connect Alpaca or a crypto exchange to enable live trading.</div>
+  {% endif %}
+</div>
+{% endblock %}

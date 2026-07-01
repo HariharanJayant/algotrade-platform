@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Order history{% endblock %}
+{% block content %}
+<h1>Order history</h1>
+<div class="panel">
+  {% if orders %}
+  <table>
+    <tr><th>Symbol</th><th>Side</th><th>Qty</th><th>Status</th><th>Filled price</th><th>Date</th></tr>
+    {% for o in orders %}
+    <tr>
+      <td>{{ o.symbol }}</td>
+      <td><span class="badge badge-{{ o.side }}">{{ o.side }}</span></td>
+      <td>{{ o.quantity|floatformat:4 }}</td>
+      <td><span class="badge badge-{{ o.status }}">{{ o.status }}</span></td>
+      <td>{{ o.filled_price|default:"&mdash;" }}</td>
+      <td>{{ o.created_at|date:"M d, Y H:i" }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}<div class="empty-state">No orders yet.</div>{% endif %}
+</div>
+{% endblock %}

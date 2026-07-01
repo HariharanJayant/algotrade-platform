@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{% if is_new %}New strategy{% else %}Edit strategy{% endif %}{% endblock %}
+{% block content %}
+<h1>{% if is_new %}New strategy{% else %}Edit strategy{% endif %}</h1>
+<div class="panel" style="max-width:640px;">
+  <form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {{ form.as_p }}
+    <button type="submit" class="btn">{% if is_new %}Create strategy{% else %}Save changes{% endif %}</button>
+  </form>
+</div>
+<div class="panel" style="max-width:640px; font-size:12px; color:var(--text-dim);">
+  <strong>Custom rule syntax:</strong> combine indicator names with comparisons and AND/OR/NOT, e.g.<br>
+  <code>rsi_14 &lt; 30 AND close &gt; sma_50</code><br>
+  Available fields: open, high, low, close, volume, sma_20, sma_50, sma_200, ema_12, ema_26, rsi_14, macd, macd_signal, bb_upper, bb_lower, atr_14, adx_14, stoch_k, stoch_d, obv, roc_10.
+</div>
+{% endblock %}

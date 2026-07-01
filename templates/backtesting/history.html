@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Backtest history{% endblock %}
+{% block content %}
+<h1>Backtest history</h1>
+<div class="panel">
+  {% if results %}
+  <table>
+    <tr><th>Strategy</th><th>Symbol</th><th>Return</th><th>Sharpe</th><th>Max DD</th><th>Date</th></tr>
+    {% for r in results %}
+    <tr>
+      <td><a href="{% url 'backtesting:result' r.pk %}">{{ r.strategy.name }}</a></td>
+      <td>{{ r.symbol }}</td>
+      <td class="{% if r.total_return_pct >= 0 %}up{% else %}down{% endif %}">{{ r.total_return_pct }}%</td>
+      <td>{{ r.sharpe_ratio }}</td>
+      <td>{{ r.metrics.max_drawdown_pct }}%</td>
+      <td>{{ r.created_at|date:"M d, Y" }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+    <div class="empty-state">No backtests yet.</div>
+  {% endif %}
+</div>
+{% endblock %}

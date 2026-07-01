@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Create account &middot; AlgoTrade{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h2>Create your account</h2>
+    <p style="color:var(--muted); margin-top:-4px;">Start with <strong style="color:var(--ink)">$100,000</strong> in simulated paper trading capital &mdash; free, no card required.</p>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-block">Create account</button>
+    </form>
+    <p style="margin-top:18px; font-size:14px; color:var(--muted); text-align:center;">
+      Already have an account? <a href="{% url 'accounts:login' %}">Log in</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

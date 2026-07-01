@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Dashboard &middot; AlgoTrade{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Welcome back, {{ user.username }}</h1>
+    <p class="page-sub" style="margin:6px 0 0;">Paper trading account &middot; simulated capital</p>
+  </div>
+  <a class="btn" href="{% url 'trading:place_order' %}">Place order</a>
+</div>
+
+<div class="grid grid-3">
+  <div class="panel">
+    <div class="stat-label">Account equity</div>
+    <div class="stat-value">${{ account.equity|floatformat:2 }}</div>
+  </div>
+  <div class="panel">
+    <div class="stat-label">Cash available</div>
+    <div class="stat-value">${{ account.cash|floatformat:2 }}</div>
+  </div>
+  <div class="panel">
+    <div class="stat-label">Open positions value</div>
+    <div class="stat-value">${{ total_position_value|floatformat:2 }}</div>
+    <div class="{% if total_unrealized_pnl >= 0 %}up{% else %}down{% endif %}" style="font-size:13px; margin-top:4px;">
+      {% if total_unrealized_pnl >= 0 %}+{% endif %}${{ total_unrealized_pnl|floatformat:2 }} unrealized
+    </div>
+  </div>
+</div>
+
+<div class="grid grid-2">
+  <div class="panel">
+    <div class="panel-title">Open positions</div>
+    {% if positions %}
+    <table>
+      <tr><th>Symbol</th><th>Qty</th><th>Avg entry</th><th>Mkt value</th><th>P/L</th></tr>
+      {% for p in positions %}
+      <tr>
+        <td>{{ p.symbol }}</td>
+        <td>{{ p.quantity|floatformat:4 }}</td>
+        <td>${{ p.avg_entry_price|floatformat:2 }}</td>
+        <td>${{ p.market_value|floatformat:2 }}</td>
+        <td class="{% if p.unrealized_pnl >= 0 %}up{% else %}down{% endif %}">
+          {% if p.unrealized_pnl >= 0 %}+{% endif %}${{ p.unrealized_pnl|floatformat:2 }}
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}
+      <div class="empty-state">No open positions yet. <a href="{% url 'trading:place_order' %}">Place a paper trade</a> or <a href="{% url 'strategies:list' %}">activate a strategy</a>.</div>
+    {% endif %}
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">Recent orders</div>
+    {% if recent_orders %}
+    <table>
+      <tr><th>Symbol</th><th>Side</th><th>Qty</th><th>Status</th></tr>
+      {% for o in recent_orders %}
+      <tr>
+        <td>{{ o.symbol }}</td>
+        <td><span class="badge badge-{{ o.side }}">{{ o.side }}</span></td>
+        <td>{{ o.quantity|floatformat:4 }}</td>
+        <td><span class="badge badge-{{ o.status }}">{{ o.status }}</span></td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}
+      <div class="empty-state">No orders placed yet.</div>
+    {% endif %}
+    <a class="btn btn-ghost btn-sm" style="margin-top:12px;" href="{% url 'trading:order_history' %}">View all orders</a>
+  </div>
+</div>
+
+<div class="grid grid-2">
+  <div class="panel">
+    <div class="panel-title">Strategies</div>
+    <p style="font-size:24px; font-weight:600; font-family:'Space Grotesk',sans-serif; margin:0;">
+      {{ active_strategy_count }} <span style="font-size:13px; color:var(--text-dim); font-weight:400;">active of {{ strategy_count }} total</span>
+    </p>
+    <a class="btn btn-ghost btn-sm" style="margin-top:12px;" href="{% url 'strategies:list' %}">Manage strategies</a>
+    <a class="btn btn-ghost btn-sm" style="margin-top:12px;" href="{% url 'strategies:create' %}">+ New strategy</a>
+  </div>
+  <div class="panel">
+    <div class="panel-title">Recent backtests</div>
+    {% if recent_backtests %}
+      <table>
+        <tr><th>Strategy</th><th>Symbol</th><th>Return</th><th>Sharpe</th></tr>
+        {% for b in recent_backtests %}
+        <tr>
+          <td><a href="{% url 'backtesting:result' b.pk %}">{{ b.strategy.name }}</a></td>
+          <td>{{ b.symbol }}</td>
+          <td class="{% if b.total_return_pct >= 0 %}up{% else %}down{% endif %}">{{ b.total_return_pct }}%</td>
+          <td>{{ b.sharpe_ratio }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    {% else %}
+      <div class="empty-state">No backtests run yet. <a href="{% url 'backtesting:run' %}">Run your first backtest</a>.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

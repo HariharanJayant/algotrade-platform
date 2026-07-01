@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Portfolio{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Portfolio</h1>
+  <div>
+    <a class="btn btn-ghost" href="{% url 'trading:broker_connections' %}">Broker connections</a>
+    <a class="btn" href="{% url 'trading:place_order' %}">Place order</a>
+  </div>
+</div>
+<div class="grid grid-3">
+  <div class="panel"><div class="stat-label">Cash</div><div class="stat-value">${{ account.cash|floatformat:2 }}</div></div>
+  <div class="panel"><div class="stat-label">Equity</div><div class="stat-value">${{ account.equity|floatformat:2 }}</div></div>
+  <div class="panel"><div class="stat-label">Buying power</div><div class="stat-value">${{ account.buying_power|floatformat:2 }}</div></div>
+</div>
+
+<div class="panel">
+  <div class="panel-title">Positions</div>
+  {% if positions %}
+  <table>
+    <tr><th>Symbol</th><th>Qty</th><th>Avg entry</th><th>Current</th><th>P/L</th></tr>
+    {% for p in positions %}
+    <tr>
+      <td>{{ p.symbol }}</td><td>{{ p.quantity|floatformat:4 }}</td>
+      <td>${{ p.avg_entry_price|floatformat:2 }}</td><td>${{ p.current_price|floatformat:2 }}</td>
+      <td class="{% if p.unrealized_pnl >= 0 %}up{% else %}down{% endif %}">{{ p.unrealized_pnl|floatformat:2 }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}<div class="empty-state">No open positions.</div>{% endif %}
+</div>
+
+<div class="panel">
+  <div class="panel-title">Recent orders</div>
+  {% if recent_orders %}
+  <table>
+    <tr><th>Symbol</th><th>Side</th><th>Qty</th><th>Status</th><th>Source</th></tr>
+    {% for o in recent_orders %}
+    <tr>
+      <td>{{ o.symbol }}</td>
+      <td><span class="badge badge-{{ o.side }}">{{ o.side }}</span></td>
+      <td>{{ o.quantity|floatformat:4 }}</td>
+      <td><span class="badge badge-{{ o.status }}">{{ o.status }}</span></td>
+      <td>{% if o.is_automated %}{{ o.strategy.name|default:"strategy" }}{% else %}manual{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}<div class="empty-state">No orders yet.</div>{% endif %}
+</div>
+{% endblock %}
