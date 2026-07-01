@@ -1,15 +1,18 @@
 {% extends "base.html" %}
 {% block title %}Log in &middot; AlgoTrade{% endblock %}
 {% block content %}
-<div class="panel" style="max-width:420px; margin:60px auto;">
-  <h2 style="margin-top:0;">Log in</h2>
-  <form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit" class="btn">Log in</button>
-  </form>
-  <p style="margin-top:16px; font-size:13px; color:var(--text-dim);">
-    No account? <a href="{% url 'accounts:register' %}">Create one</a>
-  </p>
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h2>Welcome back</h2>
+    <p style="color:var(--muted); margin-top:-4px;">Log in to your AlgoTrade account.</p>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-block">Log in</button>
+    </form>
+    <p style="margin-top:18px; font-size:14px; color:var(--muted); text-align:center;">
+      No account? <a href="{% url 'accounts:register' %}">Create one free</a>
+    </p>
+  </div>
 </div>
 {% endblock %}

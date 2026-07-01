@@ -1,4 +1,3 @@
-from django.contrib.auth.decorators import login_required
 from django.shortcuts import render
 
 from strategies.models import Strategy
@@ -8,8 +7,10 @@ from trading.models import Order
 from marketplace.models import Subscription
 
 
-@login_required
 def index(request):
+    if not request.user.is_authenticated:
+        return render(request, "dashboard/landing.html")
+
     adapter = PaperBrokerAdapter(user=request.user)
     account = adapter.get_account()
     positions = adapter.get_positions()

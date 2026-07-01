@@ -1,8 +1,13 @@
 {% extends "base.html" %}
 {% block title %}Dashboard &middot; AlgoTrade{% endblock %}
 {% block content %}
-<h1 style="margin-bottom:4px;">Dashboard</h1>
-<p style="color:var(--text-dim); margin-top:0;">Paper trading account &middot; simulated capital</p>
+<div class="page-head">
+  <div>
+    <h1>Welcome back, {{ user.username }}</h1>
+    <p class="page-sub" style="margin:6px 0 0;">Paper trading account &middot; simulated capital</p>
+  </div>
+  <a class="btn" href="{% url 'trading:place_order' %}">Place order</a>
+</div>
 
 <div class="grid grid-3">
   <div class="panel">

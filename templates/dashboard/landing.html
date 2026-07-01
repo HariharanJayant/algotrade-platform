@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+{% block title %}AlgoTrade &middot; Build, backtest & automate trading strategies{% endblock %}
+{% block body_class %}lp{% endblock %}
+
+{% block body %}
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow">No-code &amp; code-friendly strategy builder</span>
+      <h1>Trade smarter with strategies you can <span class="grad">actually test.</span></h1>
+      <p class="lead">
+        Design algorithmic trading strategies, backtest them against years of real
+        market data, and run them on a simulated $100k account &mdash; all before you
+        risk a single real dollar.
+      </p>
+      <div class="cta-row">
+        <a href="{% url 'accounts:register' %}" class="btn btn-lg">Start free &mdash; $100k paper account</a>
+        <a href="#how" class="btn btn-ghost btn-lg">See how it works</a>
+      </div>
+      <div class="cta-note">No credit card required. Live trading is always opt-in.</div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="mock">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span></div>
+        <div class="mock-body">
+          <div class="mock-stats">
+            <div class="mock-stat"><div class="l">Equity</div><div class="v">$118,420</div></div>
+            <div class="mock-stat"><div class="l">Return</div><div class="v" style="color:var(--green)">+18.4%</div></div>
+            <div class="mock-stat"><div class="l">Sharpe</div><div class="v">1.92</div></div>
+          </div>
+          <div class="mock-chart">
+            <svg viewBox="0 0 400 132" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="fill" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0" stop-color="#4f46e5" stop-opacity="0.28"/>
+                  <stop offset="1" stop-color="#4f46e5" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path d="M0,104 L34,96 L68,100 L102,78 L136,86 L170,58 L204,66 L238,40 L272,52 L306,30 L340,36 L374,16 L400,22 L400,132 L0,132 Z" fill="url(#fill)"/>
+              <path d="M0,104 L34,96 L68,100 L102,78 L136,86 L170,58 L204,66 L238,40 L272,52 L306,30 L340,36 L374,16 L400,22" fill="none" stroke="#4f46e5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="floaty floaty-1"><span class="ic" style="background:var(--green-soft);color:var(--green)">▲</span> RSI signal · BUY</div>
+      <div class="floaty floaty-2"><span class="ic" style="background:var(--brand-soft);color:var(--brand)">✓</span> Backtest complete</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUST ============ -->
+<div class="trust">
+  <div class="trust-inner">
+    <span><b>11+</b> technical indicators</span>
+    <span><b>4</b> built-in strategy engines</span>
+    <span><b>Stocks + Crypto</b> market data</span>
+    <span><b>$100k</b> simulated capital</span>
+    <span><b>Alpaca &amp; ccxt</b> broker adapters</span>
+  </div>
+</div>
+
+<!-- ============ FEATURES ============ -->
+<section class="section" id="features">
+  <div class="section-head">
+    <span class="eyebrow">Everything in one place</span>
+    <h2>A complete toolkit for systematic trading</h2>
+    <p class="lead">From your first moving-average crossover to a full automated paper-trading loop, AlgoTrade covers the whole workflow.</p>
+  </div>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-ic">🧩</div>
+      <h3>Strategy builder</h3>
+      <p>Start with SMA crossover, RSI mean-reversion, MACD trend or Bollinger breakout &mdash; or write custom rules with a safe, whitelisted expression parser.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-ic">📊</div>
+      <h3>Event-driven backtesting</h3>
+      <p>Realistic simulations with commissions, slippage, position sizing and stop-loss / take-profit. Get Sharpe, Sortino, max drawdown, win rate and more.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-ic">💹</div>
+      <h3>Paper trading</h3>
+      <p>Every account starts with $100,000 in simulated capital. Place orders manually or let active strategies trade automatically on a schedule.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-ic">🔌</div>
+      <h3>Live broker adapters</h3>
+      <p>Opt in to live trading through Alpaca or any ccxt-supported exchange. Credentials are encrypted at rest and every order passes hard risk guardrails.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-ic">🛒</div>
+      <h3>Strategy marketplace</h3>
+      <p>Publish your best strategies, subscribe to others, and read community reviews before you commit capital to an idea.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-ic">📈</div>
+      <h3>Live market data</h3>
+      <p>Stock data via yfinance and crypto via ccxt, cached locally, with a full indicator library: SMA, EMA, RSI, MACD, Bollinger, ATR, ADX and more.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="section" id="how" style="padding-top:0;">
+  <div class="section-head">
+    <span class="eyebrow">Three simple steps</span>
+    <h2>From idea to automated strategy</h2>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="num">1</div>
+      <h3>Build a strategy</h3>
+      <p>Pick a proven template or compose your own rules from indicators like <code>rsi_14 &lt; 30 AND close &gt; sma_50</code>.</p>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <h3>Backtest it</h3>
+      <p>Run it against historical data and review the equity curve, drawdowns and trade-by-trade performance in seconds.</p>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <h3>Trade &amp; automate</h3>
+      <p>Deploy to your paper account, let it trade on autopilot, and connect a real broker only when you're ready.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SPLIT / BACKTEST HIGHLIGHT ============ -->
+<section class="section" style="padding-top:0;">
+  <div class="split">
+    <div>
+      <span class="eyebrow">Backtesting engine</span>
+      <h2 style="font-size:32px;">Know the numbers before you trade</h2>
+      <p style="color:var(--muted);font-size:16px;">Our event-driven engine models the messy parts of real trading so your results mean something.</p>
+      <ul>
+        <li>Commissions, slippage and configurable position sizing</li>
+        <li>Automatic stop-loss and take-profit handling</li>
+        <li>Sharpe, Sortino, max drawdown, win rate, profit factor &amp; CAGR</li>
+        <li>Interactive equity curve and full trade log</li>
+      </ul>
+    </div>
+    <div class="split-visual">
+      <div class="mock-stats" style="grid-template-columns:repeat(3,1fr)">
+        <div class="mock-stat"><div class="l">Total return</div><div class="v" style="color:var(--green)">+24.7%</div></div>
+        <div class="mock-stat"><div class="l">Max drawdown</div><div class="v" style="color:var(--red)">-9.1%</div></div>
+        <div class="mock-stat"><div class="l">Win rate</div><div class="v">61%</div></div>
+      </div>
+      <div class="mock-chart" style="height:150px;margin-top:14px;">
+        <svg viewBox="0 0 400 150" preserveAspectRatio="none">
+          <path d="M0,120 L40,112 L80,118 L120,92 L160,100 L200,70 L240,82 L280,48 L320,60 L360,30 L400,26 L400,150 L0,150 Z" fill="url(#fill)"/>
+          <path d="M0,120 L40,112 L80,118 L120,92 L160,100 L200,70 L240,82 L280,48 L320,60 L360,30 L400,26" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS BAND ============ -->
+<div class="stats-band">
+  <div class="section">
+    <div class="stats-grid">
+      <div><div class="stat-big">$100k</div><div class="stat-cap">Simulated starting capital</div></div>
+      <div><div class="stat-big">11+</div><div class="stat-cap">Technical indicators</div></div>
+      <div><div class="stat-big">2</div><div class="stat-cap">Markets: stocks &amp; crypto</div></div>
+      <div><div class="stat-big">0</div><div class="stat-cap">Real dollars to get started</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section">
+  <div class="section-head">
+    <span class="eyebrow">Loved by tinkerers</span>
+    <h2>Built for people who want to understand their edge</h2>
+  </div>
+  <div class="quotes">
+    <div class="quote">
+      <div class="stars">★★★★★</div>
+      <p>"I finally stopped guessing. Being able to backtest a rule and see the drawdown instantly changed how I think about risk."</p>
+      <div class="who"><div class="avatar">MR</div><div><div class="n">Maya R.</div><div class="r">Swing trader</div></div></div>
+    </div>
+    <div class="quote">
+      <div class="stars">★★★★★</div>
+      <p>"The paper account is the perfect sandbox. I ran a strategy for a month before committing anything real."</p>
+      <div class="who"><div class="avatar">JT</div><div><div class="n">Jordan T.</div><div class="r">Quant hobbyist</div></div></div>
+    </div>
+    <div class="quote">
+      <div class="stars">★★★★★</div>
+      <p>"Clean, fast and honest about risk. The marketplace is a great way to learn from other people's setups."</p>
+      <div class="who"><div class="avatar">AK</div><div><div class="n">Alex K.</div><div class="r">Crypto trader</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="section" style="padding-top:0;">
+  <div class="cta-band">
+    <h2>Your first backtest is minutes away</h2>
+    <p>Create a free account, get $100,000 in paper capital, and put your trading ideas to the test today.</p>
+    <a href="{% url 'accounts:register' %}" class="btn btn-lg">Create your free account</a>
+  </div>
+</section>
+{% endblock %}
+
+{% block footer %}
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="brand" href="{% url 'dashboard:index' %}"><span class="brand-mark">A</span>Algo<span>Trade</span></a>
+      <p class="footer-blurb">Build, backtest and automate trading strategies in one place. An educational platform for learning systematic trading.</p>
+    </div>
+    <div>
+      <h4>Product</h4>
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="{% url 'marketplace:browse' %}">Marketplace</a>
+      <a href="{% url 'accounts:register' %}">Get started</a>
+    </div>
+    <div>
+      <h4>Platform</h4>
+      <a href="{% url 'backtesting:run' %}">Backtesting</a>
+      <a href="{% url 'strategies:list' %}">Strategies</a>
+      <a href="{% url 'trading:portfolio' %}">Paper trading</a>
+    </div>
+    <div>
+      <h4>Account</h4>
+      <a href="{% url 'accounts:login' %}">Log in</a>
+      <a href="{% url 'accounts:register' %}">Sign up</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-inner">
+      <span>&copy; {% now "Y" %} AlgoTrade. Educational use only.</span>
+      <span>Paper trading is simulated. Live trading carries real financial risk &mdash; past performance does not guarantee future results.</span>
+    </div>
+  </div>
+</footer>
+{% endblock %}

@@ -69,19 +69,20 @@
       datasets: [{
         label: 'Equity',
         data: equityData.map(p => p.equity),
-        borderColor: '#f0b90b',
-        backgroundColor: 'rgba(240,185,11,0.08)',
+        borderColor: '#4f46e5',
+        backgroundColor: 'rgba(79,70,229,0.10)',
+        borderWidth: 2.5,
         fill: true,
         pointRadius: 0,
-        tension: 0.15,
+        tension: 0.2,
       }]
     },
     options: {
       responsive: true,
       plugins: { legend: { display: false } },
       scales: {
-        x: { ticks: { color: '#8693a1', maxTicksLimit: 8 }, grid: { color: '#232a32' } },
-        y: { ticks: { color: '#8693a1' }, grid: { color: '#232a32' } },
+        x: { ticks: { color: '#6b7688', maxTicksLimit: 8 }, grid: { color: '#eef1f7' } },
+        y: { ticks: { color: '#6b7688' }, grid: { color: '#eef1f7' } },
       }
     }
   });

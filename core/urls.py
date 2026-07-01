@@ -1,10 +1,11 @@
 from django.contrib import admin
 from django.urls import path, include
-from django.views.generic import RedirectView
+
+from dashboard.views import index as home_view
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("", RedirectView.as_view(pattern_name="dashboard:index", permanent=False)),
+    path("", home_view, name="home"),
     path("accounts/", include("accounts.urls")),
     path("market-data/", include("market_data.urls")),
     path("strategies/", include("strategies.urls")),

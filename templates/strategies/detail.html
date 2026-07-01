@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}{{ strategy.name }}{% endblock %}
 {% block content %}
-<div style="display:flex; justify-content:space-between; align-items:center;">
+<div class="page-head">
   <h1>{{ strategy.name }}</h1>
   <div>
     {% if strategy.owner == request.user %}
