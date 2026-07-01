@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Notification settings{% endblock %}
+{% block content %}
+<div class="panel" style="max-width:480px;">
+  <h2 style="margin-top:0;">Notification settings</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">Save preferences</button>
+  </form>
+</div>
+{% endblock %}

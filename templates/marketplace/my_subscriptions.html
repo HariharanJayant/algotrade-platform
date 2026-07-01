@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}My subscriptions{% endblock %}
+{% block content %}
+<h1>My subscriptions</h1>
+<div class="panel">
+  {% if subscriptions %}
+  <table>
+    <tr><th>Strategy</th><th>Subscribed</th></tr>
+    {% for s in subscriptions %}
+    <tr>
+      <td><a href="{% url 'marketplace:listing_detail' s.listing.pk %}">{{ s.listing.headline }}</a></td>
+      <td>{{ s.subscribed_at|date:"M d, Y" }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}<div class="empty-state">No active subscriptions.</div>{% endif %}
+</div>
+{% endblock %}

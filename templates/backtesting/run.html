@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Run backtest{% endblock %}
+{% block content %}
+<h1>Run a backtest</h1>
+<div class="panel" style="max-width:560px;">
+  <form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {{ form.as_p }}
+    <button type="submit" class="btn">Run backtest</button>
+  </form>
+</div>
+<a href="{% url 'backtesting:history' %}" style="font-size:13px;">View backtest history &rarr;</a>
+{% endblock %}

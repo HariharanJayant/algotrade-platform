@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ listing.headline }}{% endblock %}
+{% block content %}
+<h1>{{ listing.headline }}</h1>
+<p style="color:var(--text-dim);">by {{ listing.strategy.owner.username }} &middot; {{ listing.strategy.get_market_type_display }} &middot; {{ listing.strategy.get_strategy_type_display }}</p>
+
+<div class="panel">
+  <p>{{ listing.summary }}</p>
+  <p style="font-size:20px; font-weight:600;">
+    {% if listing.is_free %}<span class="up">Free</span>{% else %}${{ listing.price }}{% endif %}
+  </p>
+  {% if user.is_authenticated %}
+    {% if is_subscribed %}
+      <form method="post" action="{% url 'marketplace:unsubscribe' listing.pk %}" style="display:inline;">
+        {% csrf_token %}<button type="submit" class="btn btn-ghost">Unsubscribe</button>
+      </form>
+    {% else %}
+      <form method="post" action="{% url 'marketplace:subscribe' listing.pk %}" style="display:inline;">
+        {% csrf_token %}<button type="submit" class="btn">{% if listing.is_free %}Subscribe{% else %}Buy access{% endif %}</button>
+      </form>
+    {% endif %}
+  {% else %}
+    <a class="btn" href="{% url 'accounts:login' %}">Log in to subscribe</a>
+  {% endif %}
+</div>
+
+<div class="panel">
+  <div class="panel-title">Reviews ({{ listing.average_rating|default:"no ratings yet" }})</div>
+  {% for r in reviews %}
+    <div style="border-bottom:1px solid var(--border); padding:10px 0;">
+      <strong>{{ r.user.username }}</strong> &middot; {{ r.rating }}/5
+      <p style="margin:4px 0 0 0; color:var(--text-dim);">{{ r.comment }}</p>
+    </div>
+  {% empty %}
+    <div class="empty-state">No reviews yet.</div>
+  {% endfor %}
+
+  {% if user.is_authenticated %}
+  <form method="post" action="{% url 'marketplace:leave_review' listing.pk %}" style="margin-top:14px;">
+    {% csrf_token %}
+    {{ review_form.as_p }}
+    <button type="submit" class="btn btn-ghost btn-sm">Submit review</button>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

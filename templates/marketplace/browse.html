@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Marketplace{% endblock %}
+{% block content %}
+<h1>Strategy marketplace</h1>
+<div class="panel" style="display:flex; gap:10px; align-items:center;">
+  <a class="btn btn-ghost btn-sm" href="{% url 'marketplace:browse' %}">All</a>
+  <a class="btn btn-ghost btn-sm" href="?market=stock">Stocks</a>
+  <a class="btn btn-ghost btn-sm" href="?market=crypto">Crypto</a>
+</div>
+<div class="grid grid-2">
+  {% for listing in listings %}
+  <div class="panel">
+    <div class="panel-title">{{ listing.strategy.get_market_type_display }} &middot; {{ listing.strategy.get_strategy_type_display }}</div>
+    <h3 style="margin:0 0 6px 0;"><a href="{% url 'marketplace:listing_detail' listing.pk %}">{{ listing.headline }}</a></h3>
+    <p style="color:var(--text-dim); font-size:13px;">{{ listing.summary|truncatewords:24 }}</p>
+    <p style="font-size:13px;">
+      by {{ listing.strategy.owner.username }} &middot;
+      {% if listing.is_free %}<span class="up">Free</span>{% else %}${{ listing.price }}{% endif %}
+      &middot; {{ listing.subscriber_count }} subscribers
+      {% if listing.average_rating %} &middot; {{ listing.average_rating }}/5{% endif %}
+    </p>
+  </div>
+  {% empty %}
+  <div class="empty-state">No strategies listed yet.</div>
+  {% endfor %}
+</div>
+{% endblock %}

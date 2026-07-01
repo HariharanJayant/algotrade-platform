@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Connect broker{% endblock %}
+{% block content %}
+<h1>Connect a broker</h1>
+<div class="panel" style="max-width:480px;">
+  <p style="font-size:12px; color:var(--text-dim);">
+    Your API key and secret are encrypted before being stored. Use a broker's <strong>paper/sandbox</strong> keys first
+    to verify everything behaves as expected before enabling live trading.
+  </p>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">Connect</button>
+  </form>
+</div>
+{% endblock %}

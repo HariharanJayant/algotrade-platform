@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Publish strategy{% endblock %}
+{% block content %}
+<h1>Publish "{{ strategy.name }}" to the marketplace</h1>
+<div class="panel" style="max-width:520px;">
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">Publish listing</button>
+  </form>
+</div>
+{% endblock %}

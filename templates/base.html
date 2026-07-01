@@ -1,0 +1,145 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}AlgoTrade{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0b0e11;
+    --bg-panel: #12161b;
+    --bg-panel-raised: #171c22;
+    --border: #232a32;
+    --text: #e8edf2;
+    --text-dim: #8693a1;
+    --amber: #f0b90b;
+    --green: #1ec98f;
+    --red: #f0506e;
+    --blue: #4f8cff;
+    --radius: 6px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:'JetBrains Mono', monospace; font-size:14px; line-height:1.5;
+  }
+  h1,h2,h3,h4,.brand,.nav-link,.btn{font-family:'Space Grotesk',sans-serif;}
+  a{color:var(--blue); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+
+  .topbar{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 28px; border-bottom:1px solid var(--border); background:var(--bg-panel);
+    position:sticky; top:0; z-index:10;
+  }
+  .brand{font-weight:700; font-size:18px; color:var(--text); letter-spacing:0.5px;}
+  .brand span{color:var(--amber);}
+  .nav{display:flex; gap:18px; align-items:center; flex-wrap:wrap;}
+  .nav a{color:var(--text-dim); font-size:13px; font-weight:500;}
+  .nav a:hover{color:var(--text); text-decoration:none;}
+  .nav .pill{
+    border:1px solid var(--border); border-radius:20px; padding:6px 14px; color:var(--text);
+  }
+
+  .container{max-width:1180px; margin:0 auto; padding:28px;}
+  .panel{
+    background:var(--bg-panel); border:1px solid var(--border); border-radius:var(--radius);
+    padding:20px; margin-bottom:18px;
+  }
+  .panel-title{
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:13px;
+    text-transform:uppercase; letter-spacing:1px; color:var(--text-dim); margin:0 0 14px 0;
+  }
+  .grid{display:grid; gap:16px;}
+  .grid-3{grid-template-columns:repeat(3,1fr);}
+  .grid-2{grid-template-columns:repeat(2,1fr);}
+  @media(max-width:800px){.grid-3,.grid-2{grid-template-columns:1fr;}}
+
+  .stat-value{font-size:26px; font-weight:600; font-family:'Space Grotesk',sans-serif;}
+  .stat-label{font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--text-dim); margin-bottom:6px;}
+  .up{color:var(--green);}
+  .down{color:var(--red);}
+
+  table{width:100%; border-collapse:collapse; font-size:13px;}
+  th{text-align:left; color:var(--text-dim); font-weight:500; font-size:11px; text-transform:uppercase;
+     letter-spacing:0.5px; padding:8px 10px; border-bottom:1px solid var(--border);}
+  td{padding:9px 10px; border-bottom:1px solid var(--border);}
+  tr:last-child td{border-bottom:none;}
+
+  .btn{
+    display:inline-block; background:var(--amber); color:#0b0e11; border:none; border-radius:var(--radius);
+    padding:9px 18px; font-weight:600; font-size:13px; cursor:pointer; text-decoration:none;
+  }
+  .btn:hover{filter:brightness(1.08); text-decoration:none;}
+  .btn-ghost{background:transparent; color:var(--text); border:1px solid var(--border);}
+  .btn-danger{background:var(--red); color:#fff;}
+  .btn-sm{padding:5px 12px; font-size:12px;}
+
+  .badge{display:inline-block; padding:3px 9px; border-radius:20px; font-size:11px; font-weight:600;
+         text-transform:uppercase; letter-spacing:0.5px;}
+  .badge-buy{background:rgba(30,201,143,0.15); color:var(--green);}
+  .badge-sell{background:rgba(240,80,110,0.15); color:var(--red);}
+  .badge-pending{background:rgba(240,185,11,0.15); color:var(--amber);}
+  .badge-filled{background:rgba(30,201,143,0.15); color:var(--green);}
+  .badge-rejected{background:rgba(240,80,110,0.15); color:var(--red);}
+
+  form p{margin:0 0 14px 0;}
+  label{display:block; font-size:12px; color:var(--text-dim); margin-bottom:5px; text-transform:uppercase; letter-spacing:0.5px;}
+  input,select,textarea{
+    width:100%; background:var(--bg-panel-raised); border:1px solid var(--border); border-radius:var(--radius);
+    color:var(--text); padding:9px 11px; font-family:'JetBrains Mono',monospace; font-size:13px;
+  }
+  input:focus,select:focus,textarea:focus{outline:1px solid var(--amber); border-color:var(--amber);}
+
+  .messages{list-style:none; padding:0; margin:0 0 18px 0;}
+  .messages li{padding:10px 14px; border-radius:var(--radius); margin-bottom:8px; font-size:13px; border:1px solid var(--border);}
+  .messages .success{border-color:var(--green); color:var(--green);}
+  .messages .error{border-color:var(--red); color:var(--red);}
+  .messages .info, .messages .warning{border-color:var(--amber); color:var(--amber);}
+
+  .disclaimer{font-size:11px; color:var(--text-dim); border-top:1px solid var(--border); padding:18px 28px; text-align:center;}
+  .empty-state{color:var(--text-dim); text-align:center; padding:30px 0; font-size:13px;}
+</style>
+{% block extra_head %}{% endblock %}
+</head>
+<body>
+<div class="topbar">
+  <a class="brand" href="{% url 'dashboard:index' %}">Algo<span>Trade</span></a>
+  <div class="nav">
+    {% if user.is_authenticated %}
+      <a href="{% url 'dashboard:index' %}">Dashboard</a>
+      <a href="{% url 'strategies:list' %}">Strategies</a>
+      <a href="{% url 'backtesting:run' %}">Backtest</a>
+      <a href="{% url 'trading:portfolio' %}">Portfolio</a>
+      <a href="{% url 'marketplace:browse' %}">Marketplace</a>
+      <a href="{% url 'market_data:watchlist' %}">Watchlist</a>
+      <span class="pill">{{ user.username }}</span>
+      <form method="post" action="{% url 'accounts:logout' %}" style="display:inline; margin:0;">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-ghost btn-sm">Log out</button>
+      </form>
+    {% else %}
+      <a href="{% url 'accounts:login' %}">Log in</a>
+      <a href="{% url 'accounts:register' %}" class="btn btn-sm">Get started</a>
+    {% endif %}
+  </div>
+</div>
+
+<div class="container">
+  {% if messages %}
+    <ul class="messages">
+      {% for message in messages %}<li class="{{ message.tags }}">{{ message }}</li>{% endfor %}
+    </ul>
+  {% endif %}
+  {% block content %}{% endblock %}
+</div>
+
+<div class="disclaimer">
+  Educational platform. Paper trading uses simulated capital. Live trading requires your own broker credentials and carries real financial risk &mdash; past backtest performance does not guarantee future results.
+</div>
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>
